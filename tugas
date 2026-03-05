@@ -1,0 +1,78 @@
+# ==============================
+# SISTEM MANAJEMEN KEUANGAN
+# ==============================
+
+data_keuangan = []  # List untuk menyimpan transaksi
+
+
+# Fungsi menambahkan transaksi
+def tambah_transaksi(jenis, jumlah, keterangan):
+    transaksi = {
+        "jenis": jenis,
+        "jumlah": jumlah,
+        "keterangan": keterangan
+    }
+    data_keuangan.append(transaksi)
+    return f"✅ Transaksi {jenis} sebesar Rp{jumlah} berhasil ditambahkan."
+
+
+# Fungsi menghitung total saldo
+def hitung_saldo():
+    saldo = 0
+    for item in data_keuangan:
+        if item["jenis"] == "Pemasukan":
+            saldo += item["jumlah"]
+        elif item["jenis"] == "Pengeluaran":
+            saldo -= item["jumlah"]
+    return saldo
+
+
+# Fungsi menampilkan laporan
+def tampilkan_laporan():
+    print("\n===== LAPORAN KEUANGAN =====")
+    if not data_keuangan:
+        print("Belum ada transaksi.")
+        return
+
+    for i, item in enumerate(data_keuangan, start=1):
+        print(f"{i}. {item['jenis']} - Rp{item['jumlah']} ({item['keterangan']})")
+
+    saldo = hitung_saldo()
+    print(f"\n💰 Saldo Saat Ini: Rp{saldo}")
+
+
+# Program utama
+while True:
+    print("\n=== MENU ===")
+    print("1. Tambah Pemasukan")
+    print("2. Tambah Pengeluaran")
+    print("3. Lihat Laporan")
+    print("4. Keluar")
+
+    pilihan = input("Pilih menu (1-4): ")
+
+    if pilihan == "1":
+        try:
+            jumlah = int(input("Masukkan jumlah pemasukan: "))
+            keterangan = input("Masukkan keterangan: ")
+            print(tambah_transaksi("Pemasukan", jumlah, keterangan))
+        except ValueError:
+            print("❌ Input jumlah harus angka!")
+
+    elif pilihan == "2":
+        try:
+            jumlah = int(input("Masukkan jumlah pengeluaran: "))
+            keterangan = input("Masukkan keterangan: ")
+            print(tambah_transaksi("Pengeluaran", jumlah, keterangan))
+        except ValueError:
+            print("❌ Input jumlah harus angka!")
+
+    elif pilihan == "3":
+        tampilkan_laporan()
+
+    elif pilihan == "4":
+        print("Terima kasih sudah menggunakan program 😊")
+        break
+
+    else:
+        print("❌ Pilihan tidak valid!")
